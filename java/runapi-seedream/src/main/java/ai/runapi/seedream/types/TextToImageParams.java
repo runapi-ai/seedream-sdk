@@ -15,6 +15,7 @@ public final class TextToImageParams {
   private final Integer outputCount;
   private final Integer seed;
   private final Boolean enableSafetyChecker;
+  private final String background;
   private final String callbackUrl;
 
   private TextToImageParams(Builder builder) {
@@ -27,6 +28,7 @@ public final class TextToImageParams {
     this.outputCount = builder.outputCount;
     this.seed = builder.seed;
     this.enableSafetyChecker = builder.enableSafetyChecker;
+    this.background = builder.background;
     this.callbackUrl = builder.callbackUrl;
   }
 
@@ -52,6 +54,7 @@ public final class TextToImageParams {
     raw.put("output_count", SeedreamParamUtils.wireValue(outputCount));
     raw.put("seed", SeedreamParamUtils.wireValue(seed));
     raw.put("enable_safety_checker", SeedreamParamUtils.wireValue(enableSafetyChecker));
+    raw.put("background", SeedreamParamUtils.wireValue(background));
     raw.put("callback_url", SeedreamParamUtils.wireValue(callbackUrl));
     return SeedreamParamUtils.compact(raw);
   }
@@ -69,6 +72,7 @@ public final class TextToImageParams {
     private Integer outputCount;
     private Integer seed;
     private Boolean enableSafetyChecker;
+    private String background;
     private String callbackUrl;
 
     private Builder() {}
@@ -104,7 +108,7 @@ public final class TextToImageParams {
       return this;
     }
 
-    /** Sets the output image format for Seedream 5 Lite and 5 Pro (default: png). */
+    /** Sets the output image format for Seedream 5 Lite, 5 Pro, and 5.5 (default: png). */
     public Builder outputFormat(String value) {
       this.outputFormat = value;
       return this;
@@ -131,6 +135,12 @@ public final class TextToImageParams {
     /** Sets the content safety checker toggle. */
     public Builder enableSafetyChecker(boolean value) {
       this.enableSafetyChecker = value;
+      return this;
+    }
+
+    /** Sets the Seedream 5.5 background mode: auto, transparent, or opaque. */
+    public Builder background(String value) {
+      this.background = value;
       return this;
     }
 

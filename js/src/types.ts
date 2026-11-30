@@ -9,11 +9,15 @@ export type SeedreamModel =
   | 'seedream-5-pro-text-to-image'
   | 'seedream-5-pro-edit'
   | 'seedream-5-pro-layer-decomposition'
+  | 'seedream-5.5-text-to-image'
+  | 'seedream-5.5-edit'
+  | 'seedream-5.5-layer-decomposition'
   | 'seedream-v4-text-to-image'
   | 'seedream-v4-edit';
 
 /** Models accepted by the text-to-image endpoint. */
 export type TextToImageModel =
+  | 'seedream-5.5-text-to-image'
   | 'seedream-4.5-text-to-image'
   | 'seedream-5-lite-text-to-image'
   | 'seedream-5-pro-text-to-image'
@@ -21,12 +25,13 @@ export type TextToImageModel =
 
 /** Models accepted by the edit-image endpoint. */
 export type EditImageModel =
+  | 'seedream-5.5-edit'
   | 'seedream-4.5-edit'
   | 'seedream-5-lite-edit'
   | 'seedream-5-pro-edit'
   | 'seedream-v4-edit';
 
-export type DecomposeLayersModel = 'seedream-5-pro-layer-decomposition';
+export type DecomposeLayersModel = 'seedream-5-pro-layer-decomposition' | 'seedream-5.5-layer-decomposition';
 
 export type AspectRatio = '1:1' | '4:3' | '3:4' | '16:9' | '9:16' | '2:3' | '3:2' | '21:9';
 /** Quality preset for 4.5, 5-Lite, and 5 Pro models. */
@@ -119,26 +124,62 @@ export interface GenerationV4EditParams extends V4GenerationBaseParams {
   source_image_urls: string[];
 }
 
+type Generation55OutputParams =
+  | { background?: 'auto' | 'opaque'; output_format?: OutputFormat }
+  | { background: 'transparent'; output_format?: 'png' };
+
+interface Generation55BaseParams {
+  /** Prompt of 5-5000 characters. */
+  prompt: string;
+  /** Output resolution tier (default: "2k"). */
+  output_resolution?: '1k' | '1.5k' | '2k';
+  enable_safety_checker?: boolean;
+  callback_url?: string;
+}
+
+export type Generation55TextParams = Generation55BaseParams & Generation55OutputParams & {
+  model: 'seedream-5.5-text-to-image';
+  aspect_ratio: AspectRatio;
+};
+
+export type Generation55EditParams = Generation55BaseParams & Generation55OutputParams & {
+  model: 'seedream-5.5-edit';
+  aspect_ratio?: AspectRatio | 'auto';
+  /** One to ten JPEG, PNG, or WebP source images, each up to 10 MB. */
+  source_image_urls: string[];
+};
+
 export type TextToImageParams =
   | Generation45TextParams
   | Generation5LiteTextParams
   | Generation5ProTextParams
+  | Generation55TextParams
   | GenerationV4TextParams;
 
 export type EditImageParams =
   | Generation45EditImageParams
   | Generation5LiteEditParams
   | Generation5ProEditParams
+  | Generation55EditParams
   | GenerationV4EditParams;
 
-export interface DecomposeLayersParams {
-  model: DecomposeLayersModel;
+interface DecomposeLayersBaseParams {
   image_url: string;
   prompt?: string;
   size?: 'auto' | '1K' | '1.5K' | '2K';
   output_format?: OutputFormat;
   callback_url?: string;
 }
+
+export type DecomposeLayersParams = DecomposeLayersBaseParams & (
+  | { model: 'seedream-5-pro-layer-decomposition' }
+  | {
+      model: 'seedream-5.5-layer-decomposition';
+      /** Maximum images including the base image, 2-100 (default: 30). */
+      max_images?: number;
+      text_recognition?: boolean;
+    }
+);
 
 export interface TaskCreateResponse {
   id: string;

@@ -10,6 +10,8 @@ public final class DecomposeLayersParams {
   private final String prompt;
   private final String size;
   private final String outputFormat;
+  private final Integer maxImages;
+  private final Boolean textRecognition;
   private final String callbackUrl;
 
   private DecomposeLayersParams(Builder builder) {
@@ -18,6 +20,8 @@ public final class DecomposeLayersParams {
     this.prompt = builder.prompt;
     this.size = builder.size;
     this.outputFormat = builder.outputFormat;
+    this.maxImages = builder.maxImages;
+    this.textRecognition = builder.textRecognition;
     this.callbackUrl = builder.callbackUrl;
   }
 
@@ -39,6 +43,8 @@ public final class DecomposeLayersParams {
     raw.put("prompt", SeedreamParamUtils.wireValue(prompt));
     raw.put("size", SeedreamParamUtils.wireValue(size));
     raw.put("output_format", SeedreamParamUtils.wireValue(outputFormat));
+    raw.put("max_images", SeedreamParamUtils.wireValue(maxImages));
+    raw.put("text_recognition", SeedreamParamUtils.wireValue(textRecognition));
     raw.put("callback_url", SeedreamParamUtils.wireValue(callbackUrl));
     return SeedreamParamUtils.compact(raw);
   }
@@ -50,6 +56,8 @@ public final class DecomposeLayersParams {
     private String prompt;
     private String size;
     private String outputFormat;
+    private Integer maxImages;
+    private Boolean textRecognition;
     private String callbackUrl;
 
     private Builder() {}
@@ -81,6 +89,16 @@ public final class DecomposeLayersParams {
 
     public Builder outputFormat(String value) {
       this.outputFormat = value;
+      return this;
+    }
+
+    public Builder maxImages(int value) {
+      this.maxImages = value;
+      return this;
+    }
+
+    public Builder textRecognition(boolean value) {
+      this.textRecognition = value;
       return this;
     }
 

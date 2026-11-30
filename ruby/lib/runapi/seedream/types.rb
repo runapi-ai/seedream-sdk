@@ -5,7 +5,8 @@ module RunApi
     # Seedream type constants and response models.
     # Model families differ in supported params: 4.5/5-Lite/5 Pro require
     # aspect_ratio and output_quality; 5-Lite/5 Pro also support output_format; V4 uses
-    # output_resolution and supports seed/output_count.
+    # output_resolution and supports seed/output_count. 5.5 uses output_resolution
+    # and supports background for generation and editing.
     module Types
       class Image < RunApi::Core::BaseModel
         optional :url, String

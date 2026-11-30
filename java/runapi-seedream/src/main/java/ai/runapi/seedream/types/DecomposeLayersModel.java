@@ -6,6 +6,8 @@ import java.util.Objects;
 
 /** Open model value for layer decomposition operations. */
 public final class DecomposeLayersModel {
+  public static final DecomposeLayersModel SEEDREAM_5_5_LAYER_DECOMPOSITION =
+      new DecomposeLayersModel("seedream-5.5-layer-decomposition");
   public static final DecomposeLayersModel SEEDREAM_5_PRO_LAYER_DECOMPOSITION =
       new DecomposeLayersModel("seedream-5-pro-layer-decomposition");
 

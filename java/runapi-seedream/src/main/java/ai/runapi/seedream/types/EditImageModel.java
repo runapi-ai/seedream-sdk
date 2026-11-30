@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 
 /** Model slug for edit image operations. */
 public final class EditImageModel extends SeedreamValue {
+  public static final EditImageModel SEEDREAM_5_5_EDIT = new EditImageModel("seedream-5.5-edit");
   /** seedream-4.5-edit model slug. */
   public static final EditImageModel SEEDREAM_4_5_EDIT = new EditImageModel("seedream-4.5-edit");
   /** seedream-5-lite-edit model slug. */

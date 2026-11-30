@@ -211,3 +211,45 @@ func TestDecomposeLayersCreateAndGet(t *testing.T) {
 		t.Fatalf("expected typed generated image count, got %#v", result.Usage)
 	}
 }
+
+func TestSeedream55Requests(t *testing.T) {
+	stub := &stubHTTPClient{}
+	client := NewClientWithHTTP(stub)
+	_, err := client.TextToImage.Create(context.Background(), TextToImageParams{
+		Model: "seedream-5.5-text-to-image", Prompt: "A glass teapot", AspectRatio: "1:1", OutputResolution: "1.5k", OutputFormat: "png", Background: "transparent",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := stub.body.(map[string]any)
+	if body["model"] != "seedream-5.5-text-to-image" || body["output_resolution"] != "1.5k" || body["background"] != "transparent" || body["output_format"] != "png" {
+		t.Fatalf("unexpected 5.5 text body: %#v", body)
+	}
+	if _, ok := body["output_quality"]; ok {
+		t.Fatal("5.5 must not send output_quality")
+	}
+	_, err = client.EditImage.Create(context.Background(), EditImageParams{
+		Model: "seedream-5.5-edit", Prompt: "Restyle the teapot", SourceImageURLs: []string{"https://cdn.runapi.ai/public/samples/image.jpg"}, AspectRatio: "auto", OutputResolution: "2k", Background: "opaque",
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body = stub.body.(map[string]any)
+	if body["model"] != "seedream-5.5-edit" || body["aspect_ratio"] != "auto" || body["background"] != "opaque" || body["output_resolution"] != "2k" {
+		t.Fatalf("unexpected 5.5 edit body: %#v", body)
+	}
+	if _, ok := body["output_quality"]; ok {
+		t.Fatal("5.5 edit must not send output_quality")
+	}
+	maxImages, textRecognition := 100, false
+	_, err = client.DecomposeLayers.Create(context.Background(), DecomposeLayersParams{
+		Model: "seedream-5.5-layer-decomposition", ImageURL: "https://cdn.runapi.ai/public/samples/image.jpg", Size: "1.5K", MaxImages: &maxImages, TextRecognition: &textRecognition,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body = stub.body.(map[string]any)
+	if body["model"] != "seedream-5.5-layer-decomposition" || body["max_images"] != float64(100) || body["text_recognition"] != false || body["size"] != "1.5K" {
+		t.Fatalf("unexpected 5.5 decomposition body: %#v", body)
+	}
+}

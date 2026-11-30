@@ -32,6 +32,30 @@ import org.junit.jupiter.api.Test;
 
 class SeedreamClientTest {
   @Test
+  void seedream55RequestsUsePublicFields() throws Exception {
+    CapturingTransport transport = new CapturingTransport("{\"id\":\"task-55\"}");
+    SeedreamClient client = SeedreamClient.builder().apiKey("sk-test").transport(transport).build();
+    client.textToImage().create(TextToImageParams.builder()
+        .model("seedream-5.5-text-to-image").prompt("A glass teapot").aspectRatio("1:1")
+        .outputResolution("1.5k").outputFormat("png").background("transparent").build());
+    assertEquals("/api/v1/seedream/text_to_image", transport.request.getPath());
+    assertEquals(Json.mapper().readTree("{\"model\":\"seedream-5.5-text-to-image\",\"prompt\":\"A glass teapot\",\"aspect_ratio\":\"1:1\",\"output_resolution\":\"1.5k\",\"output_format\":\"png\",\"background\":\"transparent\"}"), bodyJson(transport.request));
+
+    client.editImage().create(EditImageParams.builder()
+        .model("seedream-5.5-edit").prompt("Restyle the teapot")
+        .sourceImageUrls(java.util.Arrays.asList("https://cdn.runapi.ai/public/samples/image.jpg"))
+        .aspectRatio("auto").outputResolution("2k").background("opaque").build());
+    assertEquals("/api/v1/seedream/edit_image", transport.request.getPath());
+    assertEquals(Json.mapper().readTree("{\"model\":\"seedream-5.5-edit\",\"prompt\":\"Restyle the teapot\",\"source_image_urls\":[\"https://cdn.runapi.ai/public/samples/image.jpg\"],\"aspect_ratio\":\"auto\",\"output_resolution\":\"2k\",\"background\":\"opaque\"}"), bodyJson(transport.request));
+
+    client.decomposeLayers().create(DecomposeLayersParams.builder()
+        .model("seedream-5.5-layer-decomposition").imageUrl("https://cdn.runapi.ai/public/samples/image.jpg")
+        .size("1.5K").maxImages(100).textRecognition(false).build());
+    assertEquals("/api/v1/seedream/decompose_layers", transport.request.getPath());
+    assertEquals(Json.mapper().readTree("{\"model\":\"seedream-5.5-layer-decomposition\",\"image_url\":\"https://cdn.runapi.ai/public/samples/image.jpg\",\"size\":\"1.5K\",\"max_images\":100,\"text_recognition\":false}"), bodyJson(transport.request));
+  }
+
+  @Test
   void builderCreatesClientAndUniversalResources() {
     SeedreamClient client = SeedreamClient.builder().apiKey("sk-test").build();
 

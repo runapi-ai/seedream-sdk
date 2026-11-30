@@ -5,7 +5,7 @@ module RunApi
     module Resources
       # Seedream image editing resource.
       # Modifies source images according to a text prompt.
-      # 5 Pro and V4 accept up to 10 source images; 4.5 and 5-Lite accept up to 14.
+      # 5 Pro, 5.5, and V4 accept up to 10 source images; 4.5 and 5-Lite accept up to 14.
       class EditImage
         include RunApi::Core::ResourceHelpers
 

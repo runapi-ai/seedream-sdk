@@ -112,7 +112,7 @@ public final class EditImageParams {
       return this;
     }
 
-    /** Sets the output image format for Seedream 5 Lite and 5 Pro (default: png). */
+    /** Sets the output image format for Seedream 5 Lite, 5 Pro, and 5.5 (default: png). */
     public Builder outputFormat(String value) {
       this.outputFormat = value;
       return this;
@@ -125,8 +125,8 @@ public final class EditImageParams {
     }
 
     /**
-     * Sets the Seedream 5 Pro edit background mode. {@code transparent} keeps the transparent background of
-     * exactly one PNG source image with an alpha channel and requires output format png.
+     * Sets the background mode. Seedream 5.5 accepts auto, transparent, or opaque.
+     * Transparent requires output format png. Seedream 5 Pro also requires exactly one PNG source with alpha.
      */
     public Builder background(String value) {
       this.background = value;

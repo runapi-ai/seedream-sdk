@@ -201,3 +201,15 @@ def test_server_decides_unknown_models_and_params():
     assert sent[0] == {**params, "output_quality": "ultra"}
     assert result.id == "task_1"
     assert error.value.message == "output_quality is not supported"
+
+
+@pytest.mark.parametrize("resource,params", [
+    ("text_to_image", {"model": "seedream-5.5-text-to-image", "prompt": "A glass teapot", "aspect_ratio": "1:1", "output_resolution": "1.5k", "output_format": "png", "background": "transparent"}),
+    ("edit_image", {"model": "seedream-5.5-edit", "prompt": "Restyle the teapot", "source_image_urls": ["https://cdn.runapi.ai/public/samples/image.jpg"], "aspect_ratio": "auto", "output_resolution": "2k", "background": "opaque"}),
+    ("decompose_layers", {"model": "seedream-5.5-layer-decomposition", "image_url": "https://cdn.runapi.ai/public/samples/image.jpg", "size": "1.5K", "max_images": 100, "text_recognition": False}),
+])
+def test_seedream_55_request_contracts(resource, params):
+    fake = FakeHttp({"id": "task-55"})
+    client = SeedreamClient(api_key="k", http_client=fake)
+    assert getattr(client, resource).create(**params).id == "task-55"
+    assert fake.calls == [("post", f"/api/v1/seedream/{resource}", params)]

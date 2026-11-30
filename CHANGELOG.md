@@ -1,5 +1,20 @@
 # Changelog
 
+## [python/v0.7.0](https://github.com/runapi-ai/seedream-sdk/releases/tag/python%2Fv0.7.0) - 2026-11-30
+
+### Breaking
+- Require Python 3.10 or newer.
+  Migration: Upgrade the Python runtime to 3.10 or newer before installing or upgrading this package.
+
+### Added
+- Support the three public Seedream 5.5 model IDs, output resolution and background controls, and layer decomposition image limits and text recognition.
+
+## [js/v0.6.0](https://github.com/runapi-ai/seedream-sdk/releases/tag/js%2Fv0.6.0), [ruby/v0.6.0](https://github.com/runapi-ai/seedream-sdk/releases/tag/ruby%2Fv0.6.0), [go/v0.6.0](https://github.com/runapi-ai/seedream-sdk/releases/tag/go%2Fv0.6.0), [java/v0.5.0](https://github.com/runapi-ai/seedream-sdk/releases/tag/java%2Fv0.5.0) - 2026-11-30
+
+### Added
+- Support the three public Seedream 5.5 model IDs, output resolution and background controls, and layer decomposition image limits and text recognition.
+
+
 ## [python/v0.6.0](https://github.com/runapi-ai/seedream-sdk/releases/tag/python%2Fv0.6.0) - 2026-11-04
 
 ### Breaking
