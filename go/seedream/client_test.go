@@ -133,15 +133,13 @@ func TestTextToImageCreateSendsV4Fields(t *testing.T) {
 	client := NewClientWithHTTP(stub)
 	outputCount := 3
 	seed := 12345
-	enableSafetyChecker := true
 	_, err := client.TextToImage.Create(context.Background(), TextToImageParams{
-		Model:               ModelV4TextToImage,
-		Prompt:              "a glass teapot product render",
-		AspectRatio:         "16:9",
-		OutputResolution:    "2k",
-		OutputCount:         &outputCount,
-		Seed:                &seed,
-		EnableSafetyChecker: &enableSafetyChecker,
+		Model:            ModelV4TextToImage,
+		Prompt:           "a glass teapot product render",
+		AspectRatio:      "16:9",
+		OutputResolution: "2k",
+		OutputCount:      &outputCount,
+		Seed:             &seed,
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -150,7 +148,7 @@ func TestTextToImageCreateSendsV4Fields(t *testing.T) {
 	if body["model"] != string(ModelV4TextToImage) || body["aspect_ratio"] != "16:9" || body["output_resolution"] != "2k" {
 		t.Fatalf("unexpected v4 body: %#v", body)
 	}
-	if body["output_count"] != float64(3) || body["seed"] != float64(12345) || body["enable_safety_checker"] != true {
+	if body["output_count"] != float64(3) || body["seed"] != float64(12345) {
 		t.Fatalf("unexpected v4 numeric/body fields: %#v", body)
 	}
 	if _, ok := body["image_size"]; ok {

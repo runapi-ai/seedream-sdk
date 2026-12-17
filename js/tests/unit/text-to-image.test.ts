@@ -48,7 +48,6 @@ describe('TextToImage', () => {
       aspect_ratio: '1:1',
       output_quality: 'high',
       output_format: 'jpeg',
-      enable_safety_checker: false,
     });
 
     expect(mockHttp.request).toHaveBeenCalledWith('POST', '/api/v1/seedream/edit_image', {
@@ -59,7 +58,6 @@ describe('TextToImage', () => {
         aspect_ratio: '1:1',
         output_quality: 'high',
         output_format: 'jpeg',
-        enable_safety_checker: false,
       },
     });
   });
@@ -75,7 +73,6 @@ describe('TextToImage', () => {
       aspect_ratio: '21:9',
       output_quality: 'high',
       output_format: 'jpeg',
-      enable_safety_checker: true,
     });
 
     expect(mockHttp.request).toHaveBeenCalledWith('POST', '/api/v1/seedream/text_to_image', {
@@ -85,7 +82,6 @@ describe('TextToImage', () => {
         aspect_ratio: '21:9',
         output_quality: 'high',
         output_format: 'jpeg',
-        enable_safety_checker: true,
       },
     });
   });
@@ -102,7 +98,6 @@ describe('TextToImage', () => {
       aspect_ratio: '3:2',
       output_quality: 'basic',
       output_format: 'png',
-      enable_safety_checker: false,
       background: 'transparent',
     });
 
@@ -114,7 +109,6 @@ describe('TextToImage', () => {
         aspect_ratio: '3:2',
         output_quality: 'basic',
         output_format: 'png',
-        enable_safety_checker: false,
         background: 'transparent',
       },
     });
@@ -132,7 +126,6 @@ describe('TextToImage', () => {
       output_resolution: '2k',
       output_count: 3,
       seed: 12345,
-      enable_safety_checker: true,
     });
 
     expect(mockHttp.request).toHaveBeenCalledWith('POST', '/api/v1/seedream/text_to_image', {
@@ -143,7 +136,6 @@ describe('TextToImage', () => {
         output_resolution: '2k',
         output_count: 3,
         seed: 12345,
-        enable_safety_checker: true,
       },
     });
   });
@@ -160,7 +152,6 @@ describe('TextToImage', () => {
       aspect_ratio: '1:1',
       output_resolution: '4k',
       output_count: 1,
-      enable_safety_checker: false,
     });
 
     expect(mockHttp.request).toHaveBeenCalledWith('POST', '/api/v1/seedream/edit_image', {
@@ -171,7 +162,6 @@ describe('TextToImage', () => {
         aspect_ratio: '1:1',
         output_resolution: '4k',
         output_count: 1,
-        enable_safety_checker: false,
       },
     });
   });

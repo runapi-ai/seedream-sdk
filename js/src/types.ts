@@ -50,8 +50,6 @@ interface ImageGenerationBaseParams {
   prompt: string;
   aspect_ratio: AspectRatio;
   output_quality: OutputQuality;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   callback_url?: string;
 }
 
@@ -69,8 +67,6 @@ interface V4GenerationBaseParams {
   output_count?: number;
   /** Fixed seed for reproducible generation. */
   seed?: number;
-  /** Toggle content safety filtering. */
-  enable_safety_checker?: boolean;
   callback_url?: string;
 }
 
@@ -133,7 +129,6 @@ interface Generation55BaseParams {
   prompt: string;
   /** Output resolution tier (default: "2k"). */
   output_resolution?: '1k' | '1.5k' | '2k';
-  enable_safety_checker?: boolean;
   callback_url?: string;
 }
 

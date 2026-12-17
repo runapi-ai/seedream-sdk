@@ -20,7 +20,7 @@ RSpec.describe RunApi::Seedream::Resources::TextToImage do
     end
 
     it "POSTs with source_image_urls for image models" do
-      params = {model: "seedream-5-lite-edit", prompt: "restyle", source_image_urls: ["https://cdn.runapi.ai/public/samples/input.png"], aspect_ratio: "1:1", output_quality: "high", output_format: "jpeg", enable_safety_checker: false}
+      params = {model: "seedream-5-lite-edit", prompt: "restyle", source_image_urls: ["https://cdn.runapi.ai/public/samples/input.png"], aspect_ratio: "1:1", output_quality: "high", output_format: "jpeg"}
       expect(http).to receive(:request).with(:post, edit_endpoint, body: params).and_return("id" => "task-2")
 
       result = edit_image.create(**params)
@@ -49,8 +49,7 @@ RSpec.describe RunApi::Seedream::Resources::TextToImage do
         aspect_ratio: "16:9",
         output_resolution: "2k",
         output_count: 3,
-        seed: 12345,
-        enable_safety_checker: true
+        seed: 12345
       }
       expect(http).to receive(:request).with(:post, endpoint, body: params).and_return("id" => "task-v4")
 
@@ -65,21 +64,12 @@ RSpec.describe RunApi::Seedream::Resources::TextToImage do
         source_image_urls: ["https://cdn.runapi.ai/public/samples/image.jpg"],
         aspect_ratio: "1:1",
         output_resolution: "4k",
-        output_count: 1,
-        enable_safety_checker: false
+        output_count: 1
       }
       expect(http).to receive(:request).with(:post, edit_endpoint, body: params).and_return("id" => "task-v4-edit")
 
       result = edit_image.create(**params)
       expect(result.id).to eq("task-v4-edit")
-    end
-
-    it "POSTs enable_safety_checker for 4.5 models" do
-      params = {model: "seedream-4.5-text-to-image", prompt: "test", aspect_ratio: "1:1", output_quality: "basic", enable_safety_checker: true}
-      expect(http).to receive(:request).with(:post, endpoint, body: params).and_return("id" => "task-45-nsfw")
-
-      result = text_to_image.create(**params)
-      expect(result.id).to eq("task-45-nsfw")
     end
 
     it "lets the server decide unknown models and params" do

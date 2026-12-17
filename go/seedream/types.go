@@ -54,34 +54,32 @@ const (
 // are required for 4.5, 5-Lite, and 5 Pro models but optional for V4, which uses
 // OutputResolution instead.
 type TextToImageParams struct {
-	Model               SeedreamModel      `json:"model" help:"required; model slug"`
-	Prompt              string             `json:"prompt" help:"required; 4.5 models allow 1-3000 chars, 5-lite models allow 4-2995 chars, 5 Pro models allow 4-5000 chars, 5.5 models allow 5-5000 chars, v4 models allow 1-5000 chars"`
-	AspectRatio         AspectRatio        `json:"aspect_ratio,omitempty" help:"required for 4.5/5-lite/5 Pro/5.5; optional for v4; output aspect ratio"`
-	OutputQuality       OutputQuality      `json:"output_quality,omitempty" help:"required for 4.5/5-lite/5 Pro only; output quality preset"`
-	OutputFormat        OutputFormat       `json:"output_format,omitempty" help:"optional for 5-lite/5 Pro/5.5; output image format. Default: png"`
-	Background          Background         `json:"background,omitempty" help:"optional for 5.5; auto/transparent/opaque. Default: auto; transparent requires output_format png"`
-	OutputResolution    V4OutputResolution `json:"output_resolution,omitempty" help:"optional; v4 uses 1k/2k/4k (default 1k); 5.5 uses 1k/1.5k/2k (default 2k)"`
-	OutputCount         *int               `json:"output_count,omitempty" help:"optional for v4; number of generated images. Default: 1"`
-	Seed                *int               `json:"seed,omitempty" help:"optional for v4; integer seed for reproducibility, up to 1000000"`
-	EnableSafetyChecker *bool              `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
-	CallbackURL         string             `json:"callback_url,omitempty" help:"optional; webhook URL"`
+	Model            SeedreamModel      `json:"model" help:"required; model slug"`
+	Prompt           string             `json:"prompt" help:"required; 4.5 models allow 1-3000 chars, 5-lite models allow 4-2995 chars, 5 Pro models allow 4-5000 chars, 5.5 models allow 5-5000 chars, v4 models allow 1-5000 chars"`
+	AspectRatio      AspectRatio        `json:"aspect_ratio,omitempty" help:"required for 4.5/5-lite/5 Pro/5.5; optional for v4; output aspect ratio"`
+	OutputQuality    OutputQuality      `json:"output_quality,omitempty" help:"required for 4.5/5-lite/5 Pro only; output quality preset"`
+	OutputFormat     OutputFormat       `json:"output_format,omitempty" help:"optional for 5-lite/5 Pro/5.5; output image format. Default: png"`
+	Background       Background         `json:"background,omitempty" help:"optional for 5.5; auto/transparent/opaque. Default: auto; transparent requires output_format png"`
+	OutputResolution V4OutputResolution `json:"output_resolution,omitempty" help:"optional; v4 uses 1k/2k/4k (default 1k); 5.5 uses 1k/1.5k/2k (default 2k)"`
+	OutputCount      *int               `json:"output_count,omitempty" help:"optional for v4; number of generated images. Default: 1"`
+	Seed             *int               `json:"seed,omitempty" help:"optional for v4; integer seed for reproducibility, up to 1000000"`
+	CallbackURL      string             `json:"callback_url,omitempty" help:"optional; webhook URL"`
 }
 
 // EditImageParams configures an editing request. The same model-dependent field
 // requirements as TextToImageParams apply, plus SourceImageURLs is required.
 type EditImageParams struct {
-	Model               SeedreamModel      `json:"model" help:"required; model slug"`
-	Prompt              string             `json:"prompt" help:"required; 4.5 models allow 1-3000 chars, 5-lite models allow 4-2995 chars, 5 Pro models allow 4-5000 chars, 5.5 models allow 5-5000 chars, v4 models allow 1-5000 chars"`
-	AspectRatio         AspectRatio        `json:"aspect_ratio,omitempty" help:"required for 4.5/5-lite/5 Pro; optional for v4 and 5.5; 5.5 also accepts auto (default auto)"`
-	OutputQuality       OutputQuality      `json:"output_quality,omitempty" help:"required for 4.5/5-lite/5 Pro only; output quality preset"`
-	OutputFormat        OutputFormat       `json:"output_format,omitempty" help:"optional for 5-lite/5 Pro/5.5; output image format. Default: png"`
-	SourceImageURLs     []string           `json:"source_image_urls" help:"required; source image URLs. 5 Pro/5.5/v4 edit allow up to 10 URLs, 4.5/5-lite edit allow up to 14"`
-	Background          Background         `json:"background,omitempty" help:"optional; 5.5 uses auto/transparent/opaque (default auto), transparent requires output_format png; 5 Pro transparent requires exactly one PNG source with an alpha channel"`
-	OutputResolution    V4OutputResolution `json:"output_resolution,omitempty" help:"optional; v4 uses 1k/2k/4k (default 1k); 5.5 uses 1k/1.5k/2k (default 2k)"`
-	OutputCount         *int               `json:"output_count,omitempty" help:"optional for v4; number of generated images. Default: 1"`
-	Seed                *int               `json:"seed,omitempty" help:"optional for v4; integer seed for reproducibility, up to 1000000"`
-	EnableSafetyChecker *bool              `json:"enable_safety_checker,omitempty" help:"optional; content safety check toggle"`
-	CallbackURL         string             `json:"callback_url,omitempty" help:"optional; webhook URL"`
+	Model            SeedreamModel      `json:"model" help:"required; model slug"`
+	Prompt           string             `json:"prompt" help:"required; 4.5 models allow 1-3000 chars, 5-lite models allow 4-2995 chars, 5 Pro models allow 4-5000 chars, 5.5 models allow 5-5000 chars, v4 models allow 1-5000 chars"`
+	AspectRatio      AspectRatio        `json:"aspect_ratio,omitempty" help:"required for 4.5/5-lite/5 Pro; optional for v4 and 5.5; 5.5 also accepts auto (default auto)"`
+	OutputQuality    OutputQuality      `json:"output_quality,omitempty" help:"required for 4.5/5-lite/5 Pro only; output quality preset"`
+	OutputFormat     OutputFormat       `json:"output_format,omitempty" help:"optional for 5-lite/5 Pro/5.5; output image format. Default: png"`
+	SourceImageURLs  []string           `json:"source_image_urls" help:"required; source image URLs. 5 Pro/5.5/v4 edit allow up to 10 URLs, 4.5/5-lite edit allow up to 14"`
+	Background       Background         `json:"background,omitempty" help:"optional; 5.5 uses auto/transparent/opaque (default auto), transparent requires output_format png; 5 Pro transparent requires exactly one PNG source with an alpha channel"`
+	OutputResolution V4OutputResolution `json:"output_resolution,omitempty" help:"optional; v4 uses 1k/2k/4k (default 1k); 5.5 uses 1k/1.5k/2k (default 2k)"`
+	OutputCount      *int               `json:"output_count,omitempty" help:"optional for v4; number of generated images. Default: 1"`
+	Seed             *int               `json:"seed,omitempty" help:"optional for v4; integer seed for reproducibility, up to 1000000"`
+	CallbackURL      string             `json:"callback_url,omitempty" help:"optional; webhook URL"`
 }
 
 // DecomposeLayersParams configures a layer decomposition request.
